@@ -20,37 +20,44 @@ class Beverage:
             self, name, beverage_type, flavor, sweetness, 
             bitterness, caffeine, temperature
     ):
-        self._name = name
-        self._type = beverage_type
-        self._flavor = flavor
-        self._sweetness = sweetness
-        self._bitterness = bitterness
-        self._caffeine = caffeine
-        self._temperature = temperature
+        self.__name = name
+        self.__type = beverage_type
+        self.__flavor = flavor
+        self.__sweetness = sweetness
+        self.__bitterness = bitterness
+        self.__caffeine = caffeine
+        self.__temperature = temperature
 
     # When a beverage is printed, return its details as formatted text.
     def __str__(self):
         beverage_details = (
-            f"Beverage name: {self._name}\n"
-            f"Beverage type: {self._type}\n"
-            f"Flavor profile: {self._flavor}\n"
-            f"Sweetness level: {self._sweetness}\n"
-            f"Bitterness level: {self._bitterness}\n"
-            f"Caffeine level: {self._caffeine}\n"
-            f"Serving temperature: {self._temperature}"
+            f"Beverage name: {self.__name}\n"
+            f"Beverage type: {self.__type}\n"
+            f"Flavor profile: {self.__flavor}\n"
+            f"Sweetness level: {self.__sweetness}\n"
+            f"Bitterness level: {self.__bitterness}\n"
+            f"Caffeine level: {self.__caffeine}\n"
+            f"Serving temperature: {self.__temperature}"
         )
         return beverage_details
 
-    # Return the user's preferences that this beverage matches.
+    def get_name(self):  # Accessor: reads without changing the name.
+        return self.__name
+
+    def get_type(self):  # Accessor: reads without changing the type.
+        return self.__type
+
+    # Compare the user's choices in the preferences dictionary with this drink's details.
+    # Return a list of the preference names that match, such as "flavor" or "temperature".
     def matching_preferences(self, preferences):
         matches = []
 
         for preference, beverage_detail in [
-            ("flavor", self._flavor), 
-            ("sweetness", self._sweetness),
-            ("bitterness", self._bitterness),
-            ("caffeine", self._caffeine),
-            ("temperature", self._temperature)
+            ("flavor", self.__flavor),
+            ("sweetness", self.__sweetness),
+            ("bitterness", self.__bitterness),
+            ("caffeine", self.__caffeine),
+            ("temperature", self.__temperature)
         ]:
 
             if beverage_detail == preferences[preference]:
@@ -112,14 +119,14 @@ def get_valid_yes_no(prompt): #this'll be used to ask a yes/no question until th
 def score_beverages(beverage_list, answers): #this'll score every beverage of the type the user chooses
     scored = []
     for beverage in beverage_list:
-        if beverage._type == answers["type"]:
+        if beverage.get_type() == answers["type"]:
             matches = beverage.matching_preferences(answers)
             scored.append((beverage, matches, len(matches)))
     return scored   #this returns a list of (beverage, matches, score) tuples; we'll skip drink of other types entirely 
 
 
 def rank_beverages(scored):  #this'll sort best score first; the ties are broken alphabetically
-    return sorted(scored, key=lambda item: (-item[2], item[0]._name))
+    return sorted(scored, key=lambda item: (-item[2], item[0].get_name()))
 
 
 def get_top_matches(beverage_list, answers):  #this'll return every beverage tied for the highest score (may be none, may be 2, so on and so forth)
@@ -175,34 +182,34 @@ if __name__ == "__main__":
     
     #coffee is excluded when the user picks tea
     scored = score_beverages(beverages, tea)
-    assert scored and all(b._type == "tea" for b, _, _ in scored)
+    assert scored and all(b.get_type() == "tea" for b, _, _ in scored)
 
     #scores are all calc. correctly
-    scores = {b._name: s for b, _, s in scored}
+    scores = {b.get_name(): s for b, _, s in scored}
     assert scores["Chamomile"] == 5
     assert scores["Peppermint Tea"] == 4
 
     
     #hot, low-caff. tea needs to rank above iced, high-caff. tea
-    names = [b._name for b, _, _ in rank_beverages(scored)]
+    names = [b.get_name() for b, _, _ in rank_beverages(scored)]
     assert names.index("Chamomile") < names.index("High-Caffeine Iced Tea")
 
     #the ties produce multiple top matches
     tie = dict(tea, flavor="chocolate")
     top = get_top_matches(beverages, tie)
-    top_names = {b._name for b, _, _ in top}
+    top_names = {b.get_name() for b, _, _ in top}
     assert len(top) > 1 and len({s for _, _, s in top}) == 1
     assert {"Chamomile", "Genmaicha", "Peppermint Tea"} <= top_names
 
     #both types CAN BE recommended
     coffee = dict(tea, type="coffee", flavor="creamy")
     coffee_top = get_top_matches(beverages, coffee)
-    assert coffee_top and all(b._type == "coffee" for b, _, _ in coffee_top)
+    assert coffee_top and all(b.get_type() == "coffee" for b, _, _ in coffee_top)
 
     
     #the EXPLORE MORE function should exclude top matches AND AND AND only shows scores > 0
     more = get_more_matches(beverages, tea)
-    assert more and "Chamomile" not in [b._name for b, _, _ in more]
+    assert more and "Chamomile" not in [b.get_name() for b, _, _ in more]
     assert all(0 < s < 5 for _, _, s in more)
 
 
@@ -213,9 +220,9 @@ if __name__ == "__main__":
     #ALAS! 
     print("All recommender tests passed.\n")
     for b, m, s in get_top_matches(beverages, tea):
-        print(f"Top match: {b._name} (score {s}/5) - {build_reason(m)}")
+        print(f"Top match: {b.get_name()} (score {s}/5) - {build_reason(m)}")
     for b, m, s in more:
-        print(f"Also try:  {b._name} (score {s}/5) - {build_reason(m)}")
+        print(f"Also try:  {b.get_name()} (score {s}/5) - {build_reason(m)}")
 
 #****************************************************************************
 
