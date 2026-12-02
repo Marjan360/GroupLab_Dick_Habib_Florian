@@ -172,7 +172,7 @@ def build_reason(matches): #this'll turn a list of matches preferences into a sh
 
 
 
-#SELF-TESTS (NOTE: delete this part after Maeve's questionnaire is connected.
+#SELF-TESTS (NOTE: delete this part after Maeve's questionnaire is connected.)
 #****************************************************************************
 if __name__ == "__main__":
     tea = {"type": "tea", "flavor": "floral", "sweetness": "low",
