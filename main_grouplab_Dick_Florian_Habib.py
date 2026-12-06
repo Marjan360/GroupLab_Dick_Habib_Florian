@@ -195,8 +195,8 @@ def run_questionnaire():
 
     # Ask about the user's preferred flavor.
     flavor = get_valid_input(
-        "\nWhat flavor profile do you prefer? " +
-        ", ".join(VALID_CHOICES["flavor"]) + ": ",
+        "\nWhat flavor profile do you prefer (" +
+        ", ".join(VALID_CHOICES["flavor"]) + ")? ",
         VALID_CHOICES["flavor"]
     )
 
