@@ -4,13 +4,17 @@ Name: Esther Dick, Maeve Florian, Marjan Habib
 Date: 11/23/2026
 Course: CSC-157
 Lab: Group 
-Program Description: A personalized coffee and tea recommendation program for the terminal. The user answers questions about their beverage preferences, and the program recommends coffee or tea selections based on their answers.
+
+Program Description: A personalized coffee and tea recommendation program for the terminal.
+The user answers questions about their beverage preferences, and the program recommends
+coffee or tea selections based on their answers.
 """
 
 #============================================================================================================================================
 #ESTHER: Classes & Data
 #============================================================================================================================================
 
+import random
 from beverage_menu import beverage_menu
 
 class Beverage:
@@ -174,6 +178,7 @@ def build_reason(matches): #this'll turn a list of matches preferences into a sh
 
 #SELF-TESTS (NOTE: delete this part after Maeve's questionnaire is connected.)
 #****************************************************************************
+
 if __name__ == "__main__":
     tea = {"type": "tea", "flavor": "floral", "sweetness": "low",
            "bitterness": "low", "caffeine": "low", "temperature": "hot"}
@@ -224,45 +229,96 @@ if __name__ == "__main__":
     for b, m, s in more:
         print(f"Also try:  {b.get_name()} (score {s}/5) - {build_reason(m)}")
 
-#****************************************************************************
+#============================================================================================================================================
+# MAEVE: CREATIVE FEATURE - EXPLORE MORE
+#============================================================================================================================================
+
+# Display additional beverages that match some of the user's preferences.
+def explore_more(beverage_list, preferences):
+
+    print("\n" + "=" * 65)
+    print("                    EXPLORE MORE")
+    print("=" * 65)
+
+    # Retrieve the next-best matching beverages.
+    additional_recommendations = get_more_matches(
+        beverage_list,
+        preferences,
+        3
+    )
+
+    # Check whether additional recommendations exist.
+    if not additional_recommendations:
+        print("\nThere are no additional matching beverages to display.")
+        return
+
+    print("\nHere are some other beverages you might enjoy!")
+
+    # Display each additional recommendation.
+    for number, (beverage, matches, score) in enumerate(
+        additional_recommendations, 1
+    ):
+
+        print("\nAdditional Recommendation #" + str(number))
+        print("-" * 65)
+
+        print("Name: " + beverage.get_name())
+        print("Match Score: " + str(score) + "/5")
+        print("Why you might enjoy it: " + build_reason(matches))
+
+        print("-" * 65)
 
 
+#============================================================================================================================================
+# MAEVE: MAIN FUNCTION - CONNECTS THE QUESTIONNAIRE, RECOMMENDATIION SYSTEM,
+# AND CREATIVE FEATURES.
+#============================================================================================================================================
+
+def main():
+
+    # Collect the user's beverage preferences.
+    preferences = run_questionnaire()
+
+    # Find the highest-scoring beverages.
+    recommendations = get_top_matches(beverages, preferences)
+
+    # Display the recommendations.
+    display_recommendations(recommendations)
+
+    # Continue offering additional features until the user exits.
+    while True:
+
+        print("\n" + "=" * 65)
+        print("                    WHAT NEXT?")
+        print("=" * 65)
+
+        print("1. Surprise Me")
+        print("2. Explore More")
+        print("3. Exit")
+
+        choice = get_valid_input(
+            "\nPlease select an option (1, 2, or 3): ",
+            ["1", "2", "3"]
+        )
+
+        # Run the Surprise Me feature.
+        if choice == "1":
+            surprise_me(beverages, preferences["type"])
+
+        # Run the Explore More feature.
+        elif choice == "2":
+            explore_more(beverages, preferences)
+
+        # Exit the program.
+        elif choice == "3":
+            print("\nThank you for using the Beverage Finder!")
+            print("Enjoy your next cup of coffee or tea!")
+            break
 
 
+#============================================================================================================================================
+# START THE PROGRAM
+#============================================================================================================================================
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+if __name__ == "__main__":
+    main()
