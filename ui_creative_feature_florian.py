@@ -1,4 +1,3 @@
-
 # Name: Maeve Florian
 # Date: 5/12/2026
 # Course: CSC 157 Python Computer Science I
