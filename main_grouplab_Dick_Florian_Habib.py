@@ -173,10 +173,137 @@ def build_reason(matches): #this'll turn a list of matches preferences into a sh
     return ("It matches your preference for "
             + ", ".join(matches[:-1]) + " and " +  matches[-1] + ".")
 
+#============================================================================================================================================
+# MAEVE: QUESTIONNAIRE INTERFACE
+#============================================================================================================================================
+
+# Ask the user questions about their beverage preferences.
+def run_questionnaire():
+
+    # Welcome the user to the beverage recommendation program.
+    print("\n" + "=" * 65)
+    print("             WELCOME TO THE BEVERAGE FINDER!")
+    print("=" * 65)
+
+    print("\nAnswer the following questions to find beverages that match your preferences.")
+
+    # Ask the user what type of beverage they want.
+    beverage_type = get_valid_input(
+        "\nWould you like coffee or tea? ",
+        VALID_CHOICES["type"]
+    )
+
+    # Ask about the user's preferred flavor.
+    flavor = get_valid_input(
+        "\nWhat flavor profile do you prefer? " +
+        ", ".join(VALID_CHOICES["flavor"]) + ": ",
+        VALID_CHOICES["flavor"]
+    )
+
+    # Ask about sweetness.
+    sweetness = get_valid_input(
+        "\nHow sweet do you like your drink (low, moderate, high)? ",
+        LEVELS
+    )
+
+    # Ask about bitterness.
+    bitterness = get_valid_input(
+        "\nHow bitter do you like your drink (low, moderate, high)? ",
+        LEVELS
+    )
+
+    # Ask about caffeine.
+    caffeine = get_valid_input(
+        "\nWhat caffeine level do you prefer (low, moderate, high)? ",
+        LEVELS
+    )
+
+    # Ask whether the user prefers hot or iced beverages.
+    temperature = get_valid_input(
+        "\nWould you prefer your drink hot or iced? ",
+        VALID_CHOICES["temperature"]
+    )
+
+    # Store all answers in a dictionary for the recommendation system.
+    preferences = {
+        "type": beverage_type,
+        "flavor": flavor,
+        "sweetness": sweetness,
+        "bitterness": bitterness,
+        "caffeine": caffeine,
+        "temperature": temperature
+    }
+
+    return preferences
+
+
+# Display the user's highest-scoring beverage recommendations.
+def display_recommendations(recommendations):
+
+    print("\n" + "=" * 65)
+    print("                 YOUR TOP RECOMMENDATIONS")
+    print("=" * 65)
+
+    # Check whether any recommendations were returned.
+    if not recommendations:
+        print("\nNo recommendations are currently available.")
+        return
+
+    # Display each recommended beverage.
+    for number, (beverage, matches, score) in enumerate(recommendations, 1):
+
+        print("\nRecommendation #" + str(number))
+        print("-" * 65)
+
+        # Display the beverage's name and matching score.
+        print("Name: " + beverage.get_name())
+        print("Match Score: " + str(score) + "/5")
+
+        # Explain which preferences matched.
+        print("Why this drink was recommended: " + build_reason(matches))
+
+        # Display the remaining beverage information.
+        print("\n" + str(beverage))
+
+        print("-" * 65)
+
 
 #============================================================================================================================================
 # MAEVE: CREATIVE FEATURE - EXPLORE MORE
 #============================================================================================================================================
+
+# Randomly selects a beverage from the user's chosen category.
+def surprise_me(beverage_list, beverage_type):
+
+    print("\n" + "=" * 65)
+    print("                    SURPRISE ME!")
+    print("=" * 65)
+
+    # Create a list containing only the user's selected beverage type.
+    available_drinks = []
+
+    for beverage in beverage_list:
+
+        if beverage.get_type() == beverage_type:
+            available_drinks.append(beverage)
+
+    # Check whether any beverages are available.
+    if not available_drinks:
+        print("\nSorry, there are no beverages available.")
+        return
+
+    # Randomly select one beverage from the filtered list.
+    surprise_drink = random.choice(available_drinks)
+
+    # Display the randomly selected beverage.
+    print("\nYour surprise beverage is...")
+    print("-" * 65)
+
+    print(str(surprise_drink))
+
+    print("-" * 65)
+    print("Enjoy your surprise drink!")
+
 
 # Display additional beverages that match some of the user's preferences.
 def explore_more(beverage_list, preferences):
@@ -219,6 +346,8 @@ def explore_more(beverage_list, preferences):
 # AND CREATIVE FEATURES.
 #============================================================================================================================================
 
+
+# Connect the questionnaire, recommendation system, and creative features.
 def main():
 
     # Collect the user's beverage preferences.
