@@ -16,7 +16,7 @@ explains which preferences each drink matches.
 
 Open a terminal in the folder containing the project files and run:
 
-    python3 main_grouplab_Dick_Florian_Habib.py
+    python3 MAIN_GroupLab_Dick_Florian_Habib.py
 
 ## Testing Steps
 
